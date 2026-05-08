@@ -68,7 +68,7 @@
     border-radius: 10px;
     left: 50%;
     transform: translateX(-50%);
-    top: 48px;
+    top: 85px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -121,7 +121,7 @@
   #victim-zone {
     position: absolute;
     right: 16px;
-    bottom: 60px;
+    bottom: 78px;
     opacity: 0;
     text-align: center;
   }
@@ -321,27 +321,41 @@ function runAnimation() {
     }
   }, 7.2)
 
-  // --- PHASE 3: The pivot — arrow appears, right panel activates ---
+  // --- PHASE 3: The pivot — arrow, people migrate from left to right ---
   tl.to('#arrow', { opacity: 1, scale: 1.2, duration: 0.5, ease: 'back.out(2)' }, 9.5)
-  tl.to('#arrow', { opacity: 0, duration: 0.4 }, 10.5)
+  tl.to('#arrow', { opacity: 0, duration: 0.4 }, 11.0)
 
   // Right box (AI handles admin)
-  tl.to('#box-right', { opacity: 1, duration: 0.6 }, 10.0)
-  tl.to(['#ri1','#ri2','#ri3','#ri4','#ri5','#ri6'], { opacity: 1, stagger: 0.15, duration: 0.3 }, 10.4)
+  tl.to('#box-right', { opacity: 1, duration: 0.6 }, 9.8)
+  tl.to(['#ri1','#ri2','#ri3','#ri4','#ri5','#ri6'], { opacity: 1, stagger: 0.15, duration: 0.3 }, 10.2)
 
-  // Victim zone
-  tl.to('#victim-zone', { opacity: 1, duration: 0.6 }, 10.8)
+  // People LEAVE the left box — fly across to the right side
+  // We animate them off-screen right and fade out, while helpers fade in on right
+  tl.to(['#lp1','#lp2','#lp3','#lp4','#lp5','#lp6',
+          '#lp7','#lp8','#lp9','#lp10','#lp11'], {
+    x: 600,
+    opacity: 0,
+    stagger: 0.18,
+    duration: 0.9,
+    ease: 'power2.in'
+  }, 10.5)
+  // lp12 stays — it's the 1 person still in the traditional box (18%)
+  // Task icons fade too
+  tl.to(['#ti1','#ti2','#ti3','#ti4'], { opacity: 0.3, duration: 0.6 }, 10.8)
 
-  // --- PHASE 4: People emerge OUTSIDE the box and move toward victims ---
+  // Victim zone appears
+  tl.to('#victim-zone', { opacity: 1, duration: 0.6 }, 11.2)
+
+  // --- PHASE 4: People appear OUTSIDE on the right, moving toward victims ---
   const helpers = ['#h1','#h2','#h3','#h4','#h5','#h6',
                    '#h7','#h8','#h9','#h10','#h11','#h12'];
   tl.to(helpers, {
     opacity: 1,
-    x: 20,
-    stagger: 0.35,
+    x: 15,
+    stagger: 0.28,
     duration: 0.6,
     ease: 'power2.out'
-  }, 11.2)
+  }, 11.8)
 
   // Right stat counter (84% reach people)
   tl.to('#stat-right', { opacity: 1, duration: 0.5 }, 14.5)
@@ -371,7 +385,7 @@ function resetAndReplay() {
     '#victim-zone', '#arrow',
     '#stat-left', '#stat-right', '#final-card'
   ];
-  gsap.set(elements, { opacity: 0, scale: 1, x: 0 });
+  gsap.set(elements, { opacity: 0, scale: 1, x: 0, y: 0 });
   document.getElementById('count-left').textContent = '0%';
   document.getElementById('count-right').textContent = '0%';
   gsap.set('#final-card', { pointerEvents: 'none' });
