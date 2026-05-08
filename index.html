@@ -275,47 +275,46 @@ const LOOP_DELAY = 5000;
 function runAnimation() {
   const tl = gsap.timeline({ onComplete: () => setTimeout(resetAndReplay, LOOP_DELAY) });
 
-  // Phase 1: Title + panels
-  tl.to('#title', { opacity: 1, duration: 1 }, 0)
-  tl.to('#panel-left', { opacity: 1, duration: 0.8 }, 0.8)
-  tl.to('#panel-right', { opacity: 1, duration: 0.8 }, 1.0)
+  // Phase 1: Title (0-3s)
+  tl.to('#title', { opacity: 1, duration: 1.5 }, 0)
+  tl.to('#panel-left', { opacity: 1, duration: 1.2 }, 1.5)
+  tl.to('#panel-right', { opacity: 1, duration: 1.2 }, 2.0)
 
-  // Phase 2: Left box + people fill in (trapped)
-  tl.to('#box-left', { opacity: 1, duration: 0.6 }, 1.8)
-  tl.to(['#ti1','#ti2','#ti3','#ti4'], { opacity: 1, stagger: 0.2, duration: 0.4 }, 2.3)
+  // Phase 2: Left box + people fill in slowly — the trap (3-12s)
+  tl.to('#box-left', { opacity: 1, duration: 1.0 }, 3.0)
+  tl.to(['#ti1','#ti2','#ti3','#ti4'], { opacity: 1, stagger: 0.4, duration: 0.6 }, 4.0)
   const leftPeople = ['#lp1','#lp2','#lp3','#lp4','#lp5','#lp6',
                       '#lp7','#lp8','#lp9','#lp10','#lp11','#lp12'];
-  tl.to(leftPeople, { opacity: 1, stagger: 0.28, duration: 0.4, ease: 'back.out(1.5)' }, 2.8)
+  tl.to(leftPeople, { opacity: 1, stagger: 0.45, duration: 0.5, ease: 'back.out(1.5)' }, 5.0)
 
-  // Left stat (18% reach people)
-  tl.to('#stat-left', { opacity: 1, duration: 0.5 }, 7.2)
-  tl.to({ v: 0 }, { v: 18, duration: 2.0, ease: 'power1.inOut',
+  // Left stat counter (12-17s)
+  tl.to('#stat-left', { opacity: 1, duration: 0.8 }, 12.0)
+  tl.to({ v: 0 }, { v: 18, duration: 3.0, ease: 'power1.inOut',
     onUpdate: function() {
       document.getElementById('count-left').textContent = Math.round(this.targets()[0].v) + '%';
     }
-  }, 7.4)
+  }, 12.5)
 
-  // Phase 3: Pivot — arrow, right panel activates
-  tl.to('#arrow', { opacity: 1, scale: 1.2, duration: 0.5, ease: 'back.out(2)' }, 9.8)
-  tl.to('#arrow', { opacity: 0, duration: 0.4 }, 11.2)
-  tl.to('#box-right', { opacity: 1, duration: 0.6 }, 10.0)
-  tl.to(['#ri1','#ri2','#ri3','#ri4','#ri5','#ri6'], { opacity: 1, stagger: 0.15, duration: 0.3 }, 10.5)
-  tl.to('#victim-zone', { opacity: 1, duration: 0.6 }, 11.0)
+  // Phase 3: Pivot — arrow, right panel activates (17-22s)
+  tl.to('#arrow', { opacity: 1, scale: 1.2, duration: 0.8, ease: 'back.out(2)' }, 17.0)
+  tl.to('#arrow', { opacity: 0, duration: 0.6 }, 19.0)
+  tl.to('#box-right', { opacity: 1, duration: 1.0 }, 17.5)
+  tl.to(['#ri1','#ri2','#ri3','#ri4','#ri5','#ri6'], { opacity: 1, stagger: 0.2, duration: 0.5 }, 18.5)
+  tl.to('#victim-zone', { opacity: 1, duration: 0.8 }, 19.5)
 
-  // Phase 4: People FLY from left box to landing zone (below blue box, left of house)
-  // We fade out left people and use flying clones, then fade in landed figures
-  tl.call(() => flyPeople(), [], 11.5)
+  // Phase 4: People FLY from left to landing zone (21-27s)
+  tl.call(() => flyPeople(), [], 21.0)
 
-  // Phase 5: Right stat
-  tl.to('#stat-right', { opacity: 1, duration: 0.5 }, 16.0)
-  tl.to({ v: 0 }, { v: 84, duration: 2.5, ease: 'power1.inOut',
+  // Phase 5: Right stat (27-33s)
+  tl.to('#stat-right', { opacity: 1, duration: 0.8 }, 27.0)
+  tl.to({ v: 0 }, { v: 84, duration: 4.0, ease: 'power1.inOut',
     onUpdate: function() {
       document.getElementById('count-right').textContent = Math.round(this.targets()[0].v) + '%';
     }
-  }, 16.2)
+  }, 27.5)
 
-  // Phase 6: Final card
-  tl.to('#final-card', { opacity: 1, duration: 1.2, ease: 'power2.inOut', pointerEvents: 'all' }, 19.5)
+  // Phase 6: Final card (33-37s)
+  tl.to('#final-card', { opacity: 1, duration: 1.5, ease: 'power2.inOut', pointerEvents: 'all' }, 33.0)
 }
 
 function flyPeople() {
@@ -352,14 +351,14 @@ function flyPeople() {
 
     gsap.to(clone, {
       opacity: 1,
-      duration: 0.2,
-      delay: i * 0.12
+      duration: 0.3,
+      delay: i * 0.22
     });
     gsap.to(clone, {
       left: targetX,
       top: targetY,
-      duration: 1.2,
-      delay: i * 0.12 + 0.1,
+      duration: 1.8,
+      delay: i * 0.22 + 0.1,
       ease: 'power2.inOut',
       onComplete: () => {
         // Fade out clone, fade in landed figure
