@@ -23,36 +23,27 @@
   #stage {
     width: 1100px;
     max-width: 100vw;
-    height: 600px;
+    height: 640px;
     position: relative;
   }
 
   /* Title */
   #title {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     opacity: 0;
   }
-  #title h1 {
-    font-size: 2rem;
-    font-weight: 700;
-    color: #fff;
-    letter-spacing: 1px;
-  }
-  #title p {
-    font-size: 1rem;
-    color: #7dd3fc;
-    margin-top: 6px;
-  }
+  #title h1 { font-size: 2rem; font-weight: 700; color: #fff; letter-spacing: 1px; }
+  #title p { font-size: 1rem; color: #7dd3fc; margin-top: 6px; }
 
   /* Split panels */
   .panel {
     position: absolute;
-    top: 80px;
+    top: 90px;
     width: 48%;
-    height: 420px;
+    height: 460px;
     border-radius: 16px;
-    padding: 20px;
+    padding: 18px;
     opacity: 0;
   }
   #panel-left {
@@ -65,45 +56,40 @@
     background: rgba(34, 197, 94, 0.08);
     border: 1px solid rgba(34, 197, 94, 0.3);
   }
-
-  .panel-label {
-    font-size: 1.1rem;
-    font-weight: 700;
-    margin-bottom: 14px;
-    text-align: center;
-  }
+  .panel-label { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; text-align: center; }
   #panel-left .panel-label { color: #f87171; }
   #panel-right .panel-label { color: #4ade80; }
 
   /* The Box */
   .admin-box {
     position: absolute;
-    width: 240px;
-    height: 170px;
+    width: 380px;
+    height: 200px;
     border-radius: 10px;
     left: 50%;
     transform: translateX(-50%);
-    top: 55px;
+    top: 48px;
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 6px;
+    padding: 12px;
     opacity: 0;
   }
   #box-left {
-    background: rgba(239, 68, 68, 0.15);
-    border: 2px solid #ef4444;
+    background: rgba(239, 68, 68, 0.12);
+    border: 2.5px solid #ef4444;
   }
   #box-right {
-    background: rgba(59, 130, 246, 0.15);
-    border: 2px solid #3b82f6;
+    background: rgba(59, 130, 246, 0.12);
+    border: 2.5px solid #3b82f6;
   }
   .box-label {
     position: absolute;
     top: -13px;
     background: #0a0f1a;
-    padding: 2px 10px;
+    padding: 2px 12px;
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 2px;
@@ -112,58 +98,66 @@
   #box-left .box-label { color: #ef4444; }
   #box-right .box-label { color: #3b82f6; }
 
-  /* Figures */
-  .figure { opacity: 0; font-size: 1.6rem; }
-  .figure-row { display: flex; gap: 10px; }
+  /* Person figures */
+  .person { opacity: 0; font-size: 1.5rem; line-height: 1; }
+  .task-icon { opacity: 0; font-size: 1.3rem; }
 
-  /* Task icons */
-  .task-icon { opacity: 0; font-size: 1.4rem; }
-  .task-row { display: flex; gap: 8px; }
-
-  /* Outside figures */
-  .outside-figure {
+  /* Outside area (right panel) */
+  #outside-area {
     position: absolute;
-    opacity: 0;
-    font-size: 1.6rem;
+    bottom: 14px;
+    left: 0;
+    right: 0;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
   }
+  .helper { opacity: 0; font-size: 1.5rem; }
 
-  /* Survivor */
-  #survivor {
+  /* Victim zone */
+  #victim-zone {
     position: absolute;
     right: 16px;
     bottom: 60px;
     opacity: 0;
     text-align: center;
-    font-size: 0.75rem;
-    color: #86efac;
   }
-  #survivor .house { font-size: 2.2rem; display: block; }
+  #victim-zone .house { font-size: 2.4rem; display: block; }
+  #victim-zone .vlabel { font-size: 0.72rem; color: #86efac; margin-top: 2px; }
+
+  /* Arrow hint */
+  #arrow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2.8rem;
+    opacity: 0;
+    color: #22d3ee;
+  }
 
   /* Stats */
   .stat-bar {
     position: absolute;
-    bottom: 16px;
+    bottom: 14px;
     left: 50%;
     transform: translateX(-50%);
     text-align: center;
     opacity: 0;
+    white-space: nowrap;
   }
-  .stat-number {
-    font-size: 2rem;
-    font-weight: 800;
-  }
+  .stat-number { font-size: 2.2rem; font-weight: 800; }
   #stat-left .stat-number { color: #f87171; }
   #stat-right .stat-number { color: #4ade80; }
-  .stat-label {
-    font-size: 0.72rem;
-    opacity: 0.7;
-    margin-top: 2px;
-  }
+  .stat-desc { font-size: 0.7rem; opacity: 0.7; margin-top: 2px; }
 
   /* Final card */
   #final-card {
     position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
+    inset: 0;
     background: #0a0f1a;
     display: flex;
     flex-direction: column;
@@ -173,41 +167,27 @@
     pointer-events: none;
     text-align: center;
     padding: 40px;
+    gap: 12px;
   }
-  #final-card .big-stat {
-    font-size: 4rem;
-    font-weight: 900;
-    color: #22d3ee;
-    line-height: 1;
-  }
-  #final-card .big-label {
-    font-size: 1.3rem;
-    color: #e2e8f0;
-    margin-top: 14px;
-    max-width: 600px;
-  }
-  #final-card .watermark {
-    margin-top: 30px;
-    font-size: 1rem;
-    color: #7dd3fc;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-  }
-  #final-card .tagline {
-    font-size: 0.85rem;
-    color: #64748b;
-    margin-top: 6px;
+  .big-stat { font-size: 5rem; font-weight: 900; color: #22d3ee; line-height: 1; }
+  .big-label { font-size: 1.25rem; color: #e2e8f0; max-width: 620px; line-height: 1.5; }
+  .watermark { font-size: 1rem; color: #7dd3fc; letter-spacing: 3px; text-transform: uppercase; margin-top: 16px; }
+  .tagline { font-size: 0.82rem; color: #475569; }
+
+  #divider {
+    position: absolute; left: 50%; top: 90px;
+    height: 460px; width: 2px;
+    background: rgba(255,255,255,0.08);
+    transform: translateX(-50%);
   }
 
-  /* Divider */
-  #divider {
-    position: absolute;
-    left: 50%;
-    top: 80px;
-    height: 420px;
-    width: 2px;
-    background: rgba(255,255,255,0.1);
-    transform: translateX(-50%);
+  /* Moving people (transition animation) */
+  .mover {
+    position: fixed;
+    font-size: 1.5rem;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0;
   }
 </style>
 </head>
@@ -215,7 +195,7 @@
 <div id="stage">
   <div id="title">
     <h1>Two Ways to Run a Nonprofit</h1>
-    <p>Where does your donation actually go?</p>
+    <p>Where do the people actually go?</p>
   </div>
 
   <div id="divider"></div>
@@ -223,54 +203,78 @@
   <!-- LEFT PANEL: Traditional -->
   <div class="panel" id="panel-left">
     <div class="panel-label">🏢 Traditional Nonprofit</div>
+
     <div class="admin-box" id="box-left">
-      <span class="box-label">Administration</span>
-      <div class="task-row">
-        <span class="task-icon" id="t1">📋</span>
-        <span class="task-icon" id="t2">📊</span>
-        <span class="task-icon" id="t3">📧</span>
-        <span class="task-icon" id="t4">💰</span>
-      </div>
-      <div class="figure-row">
-        <span class="figure" id="f1">👤</span>
-        <span class="figure" id="f2">👤</span>
-        <span class="figure" id="f3">👤</span>
-      </div>
+      <span class="box-label">ADMINISTRATION</span>
+      <!-- 12 people trapped inside + 4 task icons -->
+      <span class="person" id="lp1">👤</span>
+      <span class="person" id="lp2">👤</span>
+      <span class="person" id="lp3">👤</span>
+      <span class="person" id="lp4">👤</span>
+      <span class="person" id="lp5">👤</span>
+      <span class="person" id="lp6">👤</span>
+      <span class="person" id="lp7">👤</span>
+      <span class="person" id="lp8">👤</span>
+      <span class="person" id="lp9">👤</span>
+      <span class="person" id="lp10">👤</span>
+      <span class="person" id="lp11">👤</span>
+      <span class="person" id="lp12">👤</span>
+      <span class="task-icon" id="ti1">📋</span>
+      <span class="task-icon" id="ti2">📊</span>
+      <span class="task-icon" id="ti3">📧</span>
+      <span class="task-icon" id="ti4">💰</span>
     </div>
+
     <div class="stat-bar" id="stat-left">
       <div class="stat-number" id="count-left">0%</div>
-      <div class="stat-label">reaches people in need</div>
+      <div class="stat-desc">of staff reach people in need</div>
     </div>
   </div>
 
   <!-- RIGHT PANEL: AI-Native -->
   <div class="panel" id="panel-right">
     <div class="panel-label">🤖 AI-Native Nonprofit</div>
+
     <div class="admin-box" id="box-right">
-      <span class="box-label">AI Handles This</span>
-      <div class="task-row">
-        <span class="task-icon" id="r1">🤖</span>
-        <span class="task-icon" id="r2">⚡</span>
-        <span class="task-icon" id="r3">🔄</span>
-        <span class="task-icon" id="r4">✅</span>
-      </div>
-      <div class="figure-row">
-        <span class="figure" id="b1" style="opacity:0.3;">👤</span>
-        <span class="figure" id="b2" style="opacity:0.3;">👤</span>
-      </div>
+      <span class="box-label">AI HANDLES THIS</span>
+      <!-- Robots handle admin -->
+      <span class="task-icon" id="ri1">🤖</span>
+      <span class="task-icon" id="ri2">⚡</span>
+      <span class="task-icon" id="ri3">🔄</span>
+      <span class="task-icon" id="ri4">✅</span>
+      <span class="task-icon" id="ri5">📊</span>
+      <span class="task-icon" id="ri6">🛡️</span>
     </div>
-    <!-- People outside the box -->
-    <span class="outside-figure" id="o1" style="left:20px; bottom:70px;">🧑‍🤝‍🧑</span>
-    <span class="outside-figure" id="o2" style="left:55px; bottom:100px;">👐</span>
-    <div id="survivor">
+
+    <!-- People outside helping victims -->
+    <div id="outside-area">
+      <span class="helper" id="h1">🧑‍🤝‍🧑</span>
+      <span class="helper" id="h2">👐</span>
+      <span class="helper" id="h3">🤲</span>
+      <span class="helper" id="h4">🧑‍🤝‍🧑</span>
+      <span class="helper" id="h5">👐</span>
+      <span class="helper" id="h6">🤲</span>
+      <span class="helper" id="h7">🧑‍🤝‍🧑</span>
+      <span class="helper" id="h8">👐</span>
+      <span class="helper" id="h9">🤲</span>
+      <span class="helper" id="h10">🧑‍🤝‍🧑</span>
+      <span class="helper" id="h11">👐</span>
+      <span class="helper" id="h12">🤲</span>
+    </div>
+
+    <div id="victim-zone">
       <span class="house">🏚️</span>
-      Flood Survivor
+      <span class="vlabel">Flood Survivors</span>
     </div>
+
     <div class="stat-bar" id="stat-right">
       <div class="stat-number" id="count-right">0%</div>
-      <div class="stat-label">reaches people in need</div>
+      <div class="stat-desc">of staff reach people in need</div>
     </div>
   </div>
+
+  <!-- Big arrow between panels (phase 3) -->
+  <div id="arrow">→</div>
 
   <!-- Final card overlay -->
   <div id="final-card">
@@ -281,73 +285,101 @@
   </div>
 </div>
 
+<!-- Moving figures overlay (animated separately) -->
+<div id="mover-container"></div>
+
 <script>
-const tl = gsap.timeline({ repeat: -1, repeatDelay: 4 });
+const LOOP_DELAY = 5; // seconds before repeat
 
-// 1. Title
-tl.to('#title', { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 0)
+function runAnimation() {
+  const tl = gsap.timeline({ onComplete: () => {
+    setTimeout(resetAndReplay, LOOP_DELAY * 1000);
+  }});
 
-// 2. Panels slide in
-tl.to('#panel-left', { opacity: 1, x: 0, duration: 0.7, ease: 'power2.out' }, 0.6)
-tl.to('#panel-right', { opacity: 1, x: 0, duration: 0.7, ease: 'power2.out' }, 0.8)
+  // --- PHASE 1: Title + panels appear ---
+  tl.to('#title', { opacity: 1, duration: 1, ease: 'power2.out' }, 0)
+  tl.to('#panel-left', { opacity: 1, duration: 0.8 }, 0.8)
+  tl.to('#panel-right', { opacity: 1, duration: 0.8 }, 1.0)
 
-// 3. Left box appears
-tl.to('#box-left', { opacity: 1, scale: 1, duration: 0.5 }, 1.4)
+  // --- PHASE 2: Left box + people fill in slowly (the trap) ---
+  tl.to('#box-left', { opacity: 1, duration: 0.6 }, 1.8)
+  // Task icons
+  tl.to(['#ti1','#ti2','#ti3','#ti4'], { opacity: 1, stagger: 0.2, duration: 0.4 }, 2.2)
+  // 12 people pour into the box one by one (slow, dramatic)
+  const leftPeople = ['#lp1','#lp2','#lp3','#lp4','#lp5','#lp6',
+                      '#lp7','#lp8','#lp9','#lp10','#lp11','#lp12'];
+  tl.to(leftPeople, { opacity: 1, scale: 1, stagger: 0.3, duration: 0.4, ease: 'back.out(1.4)' }, 2.6)
 
-// 4. Admin task icons appear in left box
-tl.to(['#t1','#t2','#t3','#t4'], { opacity: 1, stagger: 0.15, duration: 0.3 }, 1.9)
+  // Left stat counter (only 18% reach people)
+  tl.to('#stat-left', { opacity: 1, duration: 0.5 }, 7.0)
+  tl.to({ v: 0 }, {
+    v: 18,
+    duration: 2.0,
+    ease: 'power1.inOut',
+    onUpdate: function() {
+      document.getElementById('count-left').textContent = Math.round(this.targets()[0].v) + '%';
+    }
+  }, 7.2)
 
-// 5. Human figures get pulled INTO left box
-tl.to(['#f1','#f2','#f3'], { opacity: 1, stagger: 0.2, duration: 0.4, ease: 'back.in(1.5)' }, 2.5)
+  // --- PHASE 3: The pivot — arrow appears, right panel activates ---
+  tl.to('#arrow', { opacity: 1, scale: 1.2, duration: 0.5, ease: 'back.out(2)' }, 9.5)
+  tl.to('#arrow', { opacity: 0, duration: 0.4 }, 10.5)
 
-// 6. Left stat counter animates
-tl.to('#stat-left', { opacity: 1, duration: 0.4 }, 3.2)
-tl.to({ val: 0 }, {
-  val: 38,
-  duration: 1.5,
-  ease: 'power1.inOut',
-  onUpdate: function() {
-    document.getElementById('count-left').textContent = Math.round(this.targets()[0].val) + '%';
-  }
-}, 3.3)
+  // Right box (AI handles admin)
+  tl.to('#box-right', { opacity: 1, duration: 0.6 }, 10.0)
+  tl.to(['#ri1','#ri2','#ri3','#ri4','#ri5','#ri6'], { opacity: 1, stagger: 0.15, duration: 0.3 }, 10.4)
 
-// 7. Right box appears
-tl.to('#box-right', { opacity: 1, scale: 1, duration: 0.5 }, 4.0)
+  // Victim zone
+  tl.to('#victim-zone', { opacity: 1, duration: 0.6 }, 10.8)
 
-// 8. Robot icons in right box
-tl.to(['#r1','#r2','#r3','#r4'], { opacity: 1, stagger: 0.15, duration: 0.3 }, 4.5)
+  // --- PHASE 4: People emerge OUTSIDE the box and move toward victims ---
+  const helpers = ['#h1','#h2','#h3','#h4','#h5','#h6',
+                   '#h7','#h8','#h9','#h10','#h11','#h12'];
+  tl.to(helpers, {
+    opacity: 1,
+    x: 20,
+    stagger: 0.35,
+    duration: 0.6,
+    ease: 'power2.out'
+  }, 11.2)
 
-// 9. Survivor appears
-tl.to('#survivor', { opacity: 1, duration: 0.5 }, 5.0)
+  // Right stat counter (84% reach people)
+  tl.to('#stat-right', { opacity: 1, duration: 0.5 }, 14.5)
+  tl.to({ v: 0 }, {
+    v: 84,
+    duration: 2.5,
+    ease: 'power1.inOut',
+    onUpdate: function() {
+      document.getElementById('count-right').textContent = Math.round(this.targets()[0].v) + '%';
+    }
+  }, 14.7)
 
-// 10. People appear OUTSIDE the right box, moving toward survivor
-tl.to('#o1', { opacity: 1, x: 80, duration: 0.8, ease: 'power2.out' }, 5.3)
-tl.to('#o2', { opacity: 1, x: 60, duration: 0.8, ease: 'power2.out' }, 5.6)
+  // --- PHASE 5: Final card ---
+  tl.to('#final-card', { opacity: 1, duration: 1.2, ease: 'power2.inOut', pointerEvents: 'all' }, 18.0)
+}
 
-// 11. Right stat counter
-tl.to('#stat-right', { opacity: 1, duration: 0.4 }, 6.0)
-tl.to({ val: 0 }, {
-  val: 84,
-  duration: 1.8,
-  ease: 'power1.inOut',
-  onUpdate: function() {
-    document.getElementById('count-right').textContent = Math.round(this.targets()[0].val) + '%';
-  }
-}, 6.1)
+function resetAndReplay() {
+  const elements = [
+    '#title', '#panel-left', '#panel-right',
+    '#box-left', '#box-right',
+    '#ti1','#ti2','#ti3','#ti4',
+    '#lp1','#lp2','#lp3','#lp4','#lp5','#lp6',
+    '#lp7','#lp8','#lp9','#lp10','#lp11','#lp12',
+    '#ri1','#ri2','#ri3','#ri4','#ri5','#ri6',
+    '#h1','#h2','#h3','#h4','#h5','#h6',
+    '#h7','#h8','#h9','#h10','#h11','#h12',
+    '#victim-zone', '#arrow',
+    '#stat-left', '#stat-right', '#final-card'
+  ];
+  gsap.set(elements, { opacity: 0, scale: 1, x: 0 });
+  document.getElementById('count-left').textContent = '0%';
+  document.getElementById('count-right').textContent = '0%';
+  gsap.set('#final-card', { pointerEvents: 'none' });
+  runAnimation();
+}
 
-// 12. Final card
-tl.to('#final-card', { opacity: 1, duration: 0.8, ease: 'power2.inOut', pointerEvents: 'all' }, 8.5)
-
-// Reset before repeat
-tl.set(['#o1','#o2'], { x: 0 }, '+=3.5')
-tl.set([
-  '#title','#panel-left','#panel-right','#box-left','#box-right',
-  '#t1','#t2','#t3','#t4','#r1','#r2','#r3','#r4',
-  '#f1','#f2','#f3','#o1','#o2','#survivor',
-  '#stat-left','#stat-right','#final-card'
-], { opacity: 0 })
-tl.set(['#count-left','#count-right'], { innerHTML: '0%' })
-tl.set('#final-card', { pointerEvents: 'none' })
+// Start
+runAnimation();
 </script>
 </body>
 </html>
