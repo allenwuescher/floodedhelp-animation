@@ -27,7 +27,6 @@
     position: relative;
   }
 
-  /* Title */
   #title {
     text-align: center;
     margin-bottom: 18px;
@@ -36,7 +35,6 @@
   #title h1 { font-size: 2rem; font-weight: 700; color: #fff; letter-spacing: 1px; }
   #title p { font-size: 1rem; color: #7dd3fc; margin-top: 6px; }
 
-  /* Split panels */
   .panel {
     position: absolute;
     top: 90px;
@@ -50,6 +48,7 @@
     left: 0;
     background: rgba(239, 68, 68, 0.08);
     border: 1px solid rgba(239, 68, 68, 0.3);
+    overflow: visible;
   }
   #panel-right {
     right: 0;
@@ -60,7 +59,6 @@
   #panel-left .panel-label { color: #f87171; }
   #panel-right .panel-label { color: #4ade80; }
 
-  /* The Box */
   .admin-box {
     position: absolute;
     width: 380px;
@@ -98,37 +96,32 @@
   #box-left .box-label { color: #ef4444; }
   #box-right .box-label { color: #3b82f6; }
 
-  /* Person figures */
-  .person { opacity: 0; font-size: 1.5rem; line-height: 1; }
+  .person { opacity: 0; font-size: 1.5rem; line-height: 1; position: relative; z-index: 10; }
   .task-icon { opacity: 0; font-size: 1.3rem; }
 
-  /* Outside area (right panel) */
-  #outside-area {
+  /* The migrated people land here — positioned absolutely in right panel */
+  #landing-zone {
     position: absolute;
-    bottom: 14px;
-    left: 0;
-    right: 0;
-    height: 110px;
+    bottom: 80px;
+    left: 14px;
+    width: 200px;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
     flex-wrap: wrap;
+    gap: 6px;
+    align-items: flex-start;
   }
-  .helper { opacity: 0; font-size: 1.5rem; }
+  .landed { opacity: 0; font-size: 1.5rem; }
 
-  /* Victim zone */
   #victim-zone {
     position: absolute;
     right: 16px;
-    bottom: 78px;
+    bottom: 80px;
     opacity: 0;
     text-align: center;
   }
   #victim-zone .house { font-size: 2.4rem; display: block; }
   #victim-zone .vlabel { font-size: 0.72rem; color: #86efac; margin-top: 2px; }
 
-  /* Arrow hint */
   #arrow {
     position: absolute;
     left: 50%;
@@ -137,9 +130,9 @@
     font-size: 2.8rem;
     opacity: 0;
     color: #22d3ee;
+    z-index: 20;
   }
 
-  /* Stats */
   .stat-bar {
     position: absolute;
     bottom: 14px;
@@ -154,7 +147,15 @@
   #stat-right .stat-number { color: #4ade80; }
   .stat-desc { font-size: 0.7rem; opacity: 0.7; margin-top: 2px; }
 
-  /* Final card */
+  /* Flying clones — fixed positioned, appear during transition */
+  .flier {
+    position: fixed;
+    font-size: 1.5rem;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0;
+  }
+
   #final-card {
     position: absolute;
     inset: 0;
@@ -180,15 +181,6 @@
     background: rgba(255,255,255,0.08);
     transform: translateX(-50%);
   }
-
-  /* Moving people (transition animation) */
-  .mover {
-    position: fixed;
-    font-size: 1.5rem;
-    pointer-events: none;
-    z-index: 100;
-    opacity: 0;
-  }
 </style>
 </head>
 <body>
@@ -200,13 +192,11 @@
 
   <div id="divider"></div>
 
-  <!-- LEFT PANEL: Traditional -->
+  <!-- LEFT PANEL -->
   <div class="panel" id="panel-left">
     <div class="panel-label">🏢 Traditional Nonprofit</div>
-
     <div class="admin-box" id="box-left">
       <span class="box-label">ADMINISTRATION</span>
-      <!-- 12 people trapped inside + 4 task icons -->
       <span class="person" id="lp1">👤</span>
       <span class="person" id="lp2">👤</span>
       <span class="person" id="lp3">👤</span>
@@ -224,20 +214,17 @@
       <span class="task-icon" id="ti3">📧</span>
       <span class="task-icon" id="ti4">💰</span>
     </div>
-
     <div class="stat-bar" id="stat-left">
       <div class="stat-number" id="count-left">0%</div>
       <div class="stat-desc">of staff reach people in need</div>
     </div>
   </div>
 
-  <!-- RIGHT PANEL: AI-Native -->
+  <!-- RIGHT PANEL -->
   <div class="panel" id="panel-right">
     <div class="panel-label">🤖 AI-Native Nonprofit</div>
-
     <div class="admin-box" id="box-right">
       <span class="box-label">AI HANDLES THIS</span>
-      <!-- Robots handle admin -->
       <span class="task-icon" id="ri1">🤖</span>
       <span class="task-icon" id="ri2">⚡</span>
       <span class="task-icon" id="ri3">🔄</span>
@@ -246,20 +233,19 @@
       <span class="task-icon" id="ri6">🛡️</span>
     </div>
 
-    <!-- People outside helping victims -->
-    <div id="outside-area">
-      <span class="helper" id="h1">🧑‍🤝‍🧑</span>
-      <span class="helper" id="h2">👐</span>
-      <span class="helper" id="h3">🤲</span>
-      <span class="helper" id="h4">🧑‍🤝‍🧑</span>
-      <span class="helper" id="h5">👐</span>
-      <span class="helper" id="h6">🤲</span>
-      <span class="helper" id="h7">🧑‍🤝‍🧑</span>
-      <span class="helper" id="h8">👐</span>
-      <span class="helper" id="h9">🤲</span>
-      <span class="helper" id="h10">🧑‍🤝‍🧑</span>
-      <span class="helper" id="h11">👐</span>
-      <span class="helper" id="h12">🤲</span>
+    <!-- Landing zone: below blue box, left of victim house -->
+    <div id="landing-zone">
+      <span class="landed" id="ld1">👤</span>
+      <span class="landed" id="ld2">👤</span>
+      <span class="landed" id="ld3">👤</span>
+      <span class="landed" id="ld4">👤</span>
+      <span class="landed" id="ld5">👤</span>
+      <span class="landed" id="ld6">👤</span>
+      <span class="landed" id="ld7">👤</span>
+      <span class="landed" id="ld8">👤</span>
+      <span class="landed" id="ld9">👤</span>
+      <span class="landed" id="ld10">👤</span>
+      <span class="landed" id="ld11">👤</span>
     </div>
 
     <div id="victim-zone">
@@ -273,10 +259,8 @@
     </div>
   </div>
 
-  <!-- Big arrow between panels (phase 3) -->
   <div id="arrow">→</div>
 
-  <!-- Final card overlay -->
   <div id="final-card">
     <div class="big-stat">2.2×</div>
     <div class="big-label">AI-native nonprofits deliver <strong>more than twice as much</strong> per dollar directly to flood survivors</div>
@@ -285,114 +269,133 @@
   </div>
 </div>
 
-<!-- Moving figures overlay (animated separately) -->
-<div id="mover-container"></div>
-
 <script>
-const LOOP_DELAY = 5; // seconds before repeat
+const LOOP_DELAY = 5000;
 
 function runAnimation() {
-  const tl = gsap.timeline({ onComplete: () => {
-    setTimeout(resetAndReplay, LOOP_DELAY * 1000);
-  }});
+  const tl = gsap.timeline({ onComplete: () => setTimeout(resetAndReplay, LOOP_DELAY) });
 
-  // --- PHASE 1: Title + panels appear ---
-  tl.to('#title', { opacity: 1, duration: 1, ease: 'power2.out' }, 0)
+  // Phase 1: Title + panels
+  tl.to('#title', { opacity: 1, duration: 1 }, 0)
   tl.to('#panel-left', { opacity: 1, duration: 0.8 }, 0.8)
   tl.to('#panel-right', { opacity: 1, duration: 0.8 }, 1.0)
 
-  // --- PHASE 2: Left box + people fill in slowly (the trap) ---
+  // Phase 2: Left box + people fill in (trapped)
   tl.to('#box-left', { opacity: 1, duration: 0.6 }, 1.8)
-  // Task icons
-  tl.to(['#ti1','#ti2','#ti3','#ti4'], { opacity: 1, stagger: 0.2, duration: 0.4 }, 2.2)
-  // 12 people pour into the box one by one (slow, dramatic)
+  tl.to(['#ti1','#ti2','#ti3','#ti4'], { opacity: 1, stagger: 0.2, duration: 0.4 }, 2.3)
   const leftPeople = ['#lp1','#lp2','#lp3','#lp4','#lp5','#lp6',
                       '#lp7','#lp8','#lp9','#lp10','#lp11','#lp12'];
-  tl.to(leftPeople, { opacity: 1, scale: 1, stagger: 0.3, duration: 0.4, ease: 'back.out(1.4)' }, 2.6)
+  tl.to(leftPeople, { opacity: 1, stagger: 0.28, duration: 0.4, ease: 'back.out(1.5)' }, 2.8)
 
-  // Left stat counter (only 18% reach people)
-  tl.to('#stat-left', { opacity: 1, duration: 0.5 }, 7.0)
-  tl.to({ v: 0 }, {
-    v: 18,
-    duration: 2.0,
-    ease: 'power1.inOut',
+  // Left stat (18% reach people)
+  tl.to('#stat-left', { opacity: 1, duration: 0.5 }, 7.2)
+  tl.to({ v: 0 }, { v: 18, duration: 2.0, ease: 'power1.inOut',
     onUpdate: function() {
       document.getElementById('count-left').textContent = Math.round(this.targets()[0].v) + '%';
     }
-  }, 7.2)
+  }, 7.4)
 
-  // --- PHASE 3: The pivot — arrow, people migrate from left to right ---
-  tl.to('#arrow', { opacity: 1, scale: 1.2, duration: 0.5, ease: 'back.out(2)' }, 9.5)
-  tl.to('#arrow', { opacity: 0, duration: 0.4 }, 11.0)
+  // Phase 3: Pivot — arrow, right panel activates
+  tl.to('#arrow', { opacity: 1, scale: 1.2, duration: 0.5, ease: 'back.out(2)' }, 9.8)
+  tl.to('#arrow', { opacity: 0, duration: 0.4 }, 11.2)
+  tl.to('#box-right', { opacity: 1, duration: 0.6 }, 10.0)
+  tl.to(['#ri1','#ri2','#ri3','#ri4','#ri5','#ri6'], { opacity: 1, stagger: 0.15, duration: 0.3 }, 10.5)
+  tl.to('#victim-zone', { opacity: 1, duration: 0.6 }, 11.0)
 
-  // Right box (AI handles admin)
-  tl.to('#box-right', { opacity: 1, duration: 0.6 }, 9.8)
-  tl.to(['#ri1','#ri2','#ri3','#ri4','#ri5','#ri6'], { opacity: 1, stagger: 0.15, duration: 0.3 }, 10.2)
+  // Phase 4: People FLY from left box to landing zone (below blue box, left of house)
+  // We fade out left people and use flying clones, then fade in landed figures
+  tl.call(() => flyPeople(), [], 11.5)
 
-  // People LEAVE the left box — fly across to the right side
-  // We animate them off-screen right and fade out, while helpers fade in on right
-  tl.to(['#lp1','#lp2','#lp3','#lp4','#lp5','#lp6',
-          '#lp7','#lp8','#lp9','#lp10','#lp11'], {
-    x: 600,
-    opacity: 0,
-    stagger: 0.18,
-    duration: 0.9,
-    ease: 'power2.in'
-  }, 10.5)
-  // lp12 stays — it's the 1 person still in the traditional box (18%)
-  // Task icons fade too
-  tl.to(['#ti1','#ti2','#ti3','#ti4'], { opacity: 0.3, duration: 0.6 }, 10.8)
-
-  // Victim zone appears
-  tl.to('#victim-zone', { opacity: 1, duration: 0.6 }, 11.2)
-
-  // --- PHASE 4: People appear OUTSIDE on the right, moving toward victims ---
-  const helpers = ['#h1','#h2','#h3','#h4','#h5','#h6',
-                   '#h7','#h8','#h9','#h10','#h11','#h12'];
-  tl.to(helpers, {
-    opacity: 1,
-    x: 15,
-    stagger: 0.28,
-    duration: 0.6,
-    ease: 'power2.out'
-  }, 11.8)
-
-  // Right stat counter (84% reach people)
-  tl.to('#stat-right', { opacity: 1, duration: 0.5 }, 14.5)
-  tl.to({ v: 0 }, {
-    v: 84,
-    duration: 2.5,
-    ease: 'power1.inOut',
+  // Phase 5: Right stat
+  tl.to('#stat-right', { opacity: 1, duration: 0.5 }, 16.0)
+  tl.to({ v: 0 }, { v: 84, duration: 2.5, ease: 'power1.inOut',
     onUpdate: function() {
       document.getElementById('count-right').textContent = Math.round(this.targets()[0].v) + '%';
     }
-  }, 14.7)
+  }, 16.2)
 
-  // --- PHASE 5: Final card ---
-  tl.to('#final-card', { opacity: 1, duration: 1.2, ease: 'power2.inOut', pointerEvents: 'all' }, 18.0)
+  // Phase 6: Final card
+  tl.to('#final-card', { opacity: 1, duration: 1.2, ease: 'power2.inOut', pointerEvents: 'all' }, 19.5)
+}
+
+function flyPeople() {
+  // Fade out the left person icons (lp1-lp11 depart, lp12 stays)
+  gsap.to(['#lp1','#lp2','#lp3','#lp4','#lp5','#lp6',
+           '#lp7','#lp8','#lp9','#lp10','#lp11'], {
+    opacity: 0, scale: 0.6, stagger: 0.12, duration: 0.4, ease: 'power2.in'
+  });
+
+  // Get landing zone position
+  const landingEl = document.getElementById('landing-zone');
+  const landingRect = landingEl.getBoundingClientRect();
+
+  // Fly 11 clones from left panel to landing zone
+  const spread = 11;
+  for (let i = 0; i < spread; i++) {
+    const srcId = 'lp' + (i + 1);
+    const srcEl = document.getElementById(srcId);
+    const srcRect = srcEl.getBoundingClientRect();
+
+    // Target position: grid in landing zone
+    const col = i % 4;
+    const row = Math.floor(i / 4);
+    const targetX = landingRect.left + col * 30;
+    const targetY = landingRect.top + row * 30;
+
+    // Create flying clone
+    const clone = document.createElement('span');
+    clone.className = 'flier';
+    clone.textContent = '👤';
+    clone.style.left = srcRect.left + 'px';
+    clone.style.top = srcRect.top + 'px';
+    document.body.appendChild(clone);
+
+    gsap.to(clone, {
+      opacity: 1,
+      duration: 0.2,
+      delay: i * 0.12
+    });
+    gsap.to(clone, {
+      left: targetX,
+      top: targetY,
+      duration: 1.2,
+      delay: i * 0.12 + 0.1,
+      ease: 'power2.inOut',
+      onComplete: () => {
+        // Fade out clone, fade in landed figure
+        gsap.to(clone, { opacity: 0, duration: 0.3, onComplete: () => clone.remove() });
+        const landed = document.getElementById('ld' + (i + 1));
+        if (landed) gsap.to(landed, { opacity: 1, scale: 1, duration: 0.3 });
+      }
+    });
+  }
+
+  // Admin task icons dim on left side after people leave
+  gsap.to(['#ti1','#ti2','#ti3','#ti4'], { opacity: 0.25, duration: 0.8, delay: 1.5 });
 }
 
 function resetAndReplay() {
-  const elements = [
-    '#title', '#panel-left', '#panel-right',
-    '#box-left', '#box-right',
+  // Remove any leftover fliers
+  document.querySelectorAll('.flier').forEach(el => el.remove());
+
+  const allEls = [
+    '#title','#panel-left','#panel-right',
+    '#box-left','#box-right',
     '#ti1','#ti2','#ti3','#ti4',
     '#lp1','#lp2','#lp3','#lp4','#lp5','#lp6',
     '#lp7','#lp8','#lp9','#lp10','#lp11','#lp12',
     '#ri1','#ri2','#ri3','#ri4','#ri5','#ri6',
-    '#h1','#h2','#h3','#h4','#h5','#h6',
-    '#h7','#h8','#h9','#h10','#h11','#h12',
-    '#victim-zone', '#arrow',
-    '#stat-left', '#stat-right', '#final-card'
+    '#ld1','#ld2','#ld3','#ld4','#ld5','#ld6',
+    '#ld7','#ld8','#ld9','#ld10','#ld11',
+    '#victim-zone','#arrow','#stat-left','#stat-right','#final-card'
   ];
-  gsap.set(elements, { opacity: 0, scale: 1, x: 0, y: 0 });
+  gsap.set(allEls, { opacity: 0, scale: 1, x: 0, y: 0 });
   document.getElementById('count-left').textContent = '0%';
   document.getElementById('count-right').textContent = '0%';
   gsap.set('#final-card', { pointerEvents: 'none' });
   runAnimation();
 }
 
-// Start
 runAnimation();
 </script>
 </body>
