@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Native Nonprofits | FloodedHelp.org</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0f1a;
+    color: #fff;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #stage {
+    width: 1100px;
+    max-width: 100vw;
+    height: 600px;
+    position: relative;
+  }
+
+  /* Title */
+  #title {
+    text-align: center;
+    margin-bottom: 20px;
+    opacity: 0;
+  }
+  #title h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+  #title p {
+    font-size: 1rem;
+    color: #7dd3fc;
+    margin-top: 6px;
+  }
+
+  /* Split panels */
+  .panel {
+    position: absolute;
+    top: 80px;
+    width: 48%;
+    height: 420px;
+    border-radius: 16px;
+    padding: 20px;
+    opacity: 0;
+  }
+  #panel-left {
+    left: 0;
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+  }
+  #panel-right {
+    right: 0;
+    background: rgba(34, 197, 94, 0.08);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+  }
+
+  .panel-label {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  #panel-left .panel-label { color: #f87171; }
+  #panel-right .panel-label { color: #4ade80; }
+
+  /* The Box */
+  .admin-box {
+    position: absolute;
+    width: 240px;
+    height: 170px;
+    border-radius: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 55px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    opacity: 0;
+  }
+  #box-left {
+    background: rgba(239, 68, 68, 0.15);
+    border: 2px solid #ef4444;
+  }
+  #box-right {
+    background: rgba(59, 130, 246, 0.15);
+    border: 2px solid #3b82f6;
+  }
+  .box-label {
+    position: absolute;
+    top: -13px;
+    background: #0a0f1a;
+    padding: 2px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  #box-left .box-label { color: #ef4444; }
+  #box-right .box-label { color: #3b82f6; }
+
+  /* Figures */
+  .figure { opacity: 0; font-size: 1.6rem; }
+  .figure-row { display: flex; gap: 10px; }
+
+  /* Task icons */
+  .task-icon { opacity: 0; font-size: 1.4rem; }
+  .task-row { display: flex; gap: 8px; }
+
+  /* Outside figures */
+  .outside-figure {
+    position: absolute;
+    opacity: 0;
+    font-size: 1.6rem;
+  }
+
+  /* Survivor */
+  #survivor {
+    position: absolute;
+    right: 16px;
+    bottom: 60px;
+    opacity: 0;
+    text-align: center;
+    font-size: 0.75rem;
+    color: #86efac;
+  }
+  #survivor .house { font-size: 2.2rem; display: block; }
+
+  /* Stats */
+  .stat-bar {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    opacity: 0;
+  }
+  .stat-number {
+    font-size: 2rem;
+    font-weight: 800;
+  }
+  #stat-left .stat-number { color: #f87171; }
+  #stat-right .stat-number { color: #4ade80; }
+  .stat-label {
+    font-size: 0.72rem;
+    opacity: 0.7;
+    margin-top: 2px;
+  }
+
+  /* Final card */
+  #final-card {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #0a0f1a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    text-align: center;
+    padding: 40px;
+  }
+  #final-card .big-stat {
+    font-size: 4rem;
+    font-weight: 900;
+    color: #22d3ee;
+    line-height: 1;
+  }
+  #final-card .big-label {
+    font-size: 1.3rem;
+    color: #e2e8f0;
+    margin-top: 14px;
+    max-width: 600px;
+  }
+  #final-card .watermark {
+    margin-top: 30px;
+    font-size: 1rem;
+    color: #7dd3fc;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  #final-card .tagline {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-top: 6px;
+  }
+
+  /* Divider */
+  #divider {
+    position: absolute;
+    left: 50%;
+    top: 80px;
+    height: 420px;
+    width: 2px;
+    background: rgba(255,255,255,0.1);
+    transform: translateX(-50%);
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="title">
+    <h1>Two Ways to Run a Nonprofit</h1>
+    <p>Where does your donation actually go?</p>
+  </div>
+
+  <div id="divider"></div>
+
+  <!-- LEFT PANEL: Traditional -->
+  <div class="panel" id="panel-left">
+    <div class="panel-label">🏢 Traditional Nonprofit</div>
+    <div class="admin-box" id="box-left">
+      <span class="box-label">Administration</span>
+      <div class="task-row">
+        <span class="task-icon" id="t1">📋</span>
+        <span class="task-icon" id="t2">📊</span>
+        <span class="task-icon" id="t3">📧</span>
+        <span class="task-icon" id="t4">💰</span>
+      </div>
+      <div class="figure-row">
+        <span class="figure" id="f1">👤</span>
+        <span class="figure" id="f2">👤</span>
+        <span class="figure" id="f3">👤</span>
+      </div>
+    </div>
+    <div class="stat-bar" id="stat-left">
+      <div class="stat-number" id="count-left">0%</div>
+      <div class="stat-label">reaches people in need</div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL: AI-Native -->
+  <div class="panel" id="panel-right">
+    <div class="panel-label">🤖 AI-Native Nonprofit</div>
+    <div class="admin-box" id="box-right">
+      <span class="box-label">AI Handles This</span>
+      <div class="task-row">
+        <span class="task-icon" id="r1">🤖</span>
+        <span class="task-icon" id="r2">⚡</span>
+        <span class="task-icon" id="r3">🔄</span>
+        <span class="task-icon" id="r4">✅</span>
+      </div>
+      <div class="figure-row">
+        <span class="figure" id="b1" style="opacity:0.3;">👤</span>
+        <span class="figure" id="b2" style="opacity:0.3;">👤</span>
+      </div>
+    </div>
+    <!-- People outside the box -->
+    <span class="outside-figure" id="o1" style="left:20px; bottom:70px;">🧑‍🤝‍🧑</span>
+    <span class="outside-figure" id="o2" style="left:55px; bottom:100px;">👐</span>
+    <div id="survivor">
+      <span class="house">🏚️</span>
+      Flood Survivor
+    </div>
+    <div class="stat-bar" id="stat-right">
+      <div class="stat-number" id="count-right">0%</div>
+      <div class="stat-label">reaches people in need</div>
+    </div>
+  </div>
+
+  <!-- Final card overlay -->
+  <div id="final-card">
+    <div class="big-stat">2.2×</div>
+    <div class="big-label">AI-native nonprofits deliver <strong>more than twice as much</strong> per dollar directly to flood survivors</div>
+    <div class="watermark">FloodedHelp.org</div>
+    <div class="tagline">AI-powered flood recovery — free for every survivor</div>
+  </div>
+</div>
+
+<script>
+const tl = gsap.timeline({ repeat: -1, repeatDelay: 4 });
+
+// 1. Title
+tl.to('#title', { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 0)
+
+// 2. Panels slide in
+tl.to('#panel-left', { opacity: 1, x: 0, duration: 0.7, ease: 'power2.out' }, 0.6)
+tl.to('#panel-right', { opacity: 1, x: 0, duration: 0.7, ease: 'power2.out' }, 0.8)
+
+// 3. Left box appears
+tl.to('#box-left', { opacity: 1, scale: 1, duration: 0.5 }, 1.4)
+
+// 4. Admin task icons appear in left box
+tl.to(['#t1','#t2','#t3','#t4'], { opacity: 1, stagger: 0.15, duration: 0.3 }, 1.9)
+
+// 5. Human figures get pulled INTO left box
+tl.to(['#f1','#f2','#f3'], { opacity: 1, stagger: 0.2, duration: 0.4, ease: 'back.in(1.5)' }, 2.5)
+
+// 6. Left stat counter animates
+tl.to('#stat-left', { opacity: 1, duration: 0.4 }, 3.2)
+tl.to({ val: 0 }, {
+  val: 38,
+  duration: 1.5,
+  ease: 'power1.inOut',
+  onUpdate: function() {
+    document.getElementById('count-left').textContent = Math.round(this.targets()[0].val) + '%';
+  }
+}, 3.3)
+
+// 7. Right box appears
+tl.to('#box-right', { opacity: 1, scale: 1, duration: 0.5 }, 4.0)
+
+// 8. Robot icons in right box
+tl.to(['#r1','#r2','#r3','#r4'], { opacity: 1, stagger: 0.15, duration: 0.3 }, 4.5)
+
+// 9. Survivor appears
+tl.to('#survivor', { opacity: 1, duration: 0.5 }, 5.0)
+
+// 10. People appear OUTSIDE the right box, moving toward survivor
+tl.to('#o1', { opacity: 1, x: 80, duration: 0.8, ease: 'power2.out' }, 5.3)
+tl.to('#o2', { opacity: 1, x: 60, duration: 0.8, ease: 'power2.out' }, 5.6)
+
+// 11. Right stat counter
+tl.to('#stat-right', { opacity: 1, duration: 0.4 }, 6.0)
+tl.to({ val: 0 }, {
+  val: 84,
+  duration: 1.8,
+  ease: 'power1.inOut',
+  onUpdate: function() {
+    document.getElementById('count-right').textContent = Math.round(this.targets()[0].val) + '%';
+  }
+}, 6.1)
+
+// 12. Final card
+tl.to('#final-card', { opacity: 1, duration: 0.8, ease: 'power2.inOut', pointerEvents: 'all' }, 8.5)
+
+// Reset before repeat
+tl.set(['#o1','#o2'], { x: 0 }, '+=3.5')
+tl.set([
+  '#title','#panel-left','#panel-right','#box-left','#box-right',
+  '#t1','#t2','#t3','#t4','#r1','#r2','#r3','#r4',
+  '#f1','#f2','#f3','#o1','#o2','#survivor',
+  '#stat-left','#stat-right','#final-card'
+], { opacity: 0 })
+tl.set(['#count-left','#count-right'], { innerHTML: '0%' })
+tl.set('#final-card', { pointerEvents: 'none' })
+</script>
+</body>
+</html>
